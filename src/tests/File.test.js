@@ -1,43 +1,33 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
-import Adapter from 'enzyme-adapter-react-16';
-import {shallow, configure } from 'enzyme'
+import { render, cleanup } from '@testing-library/react';
+import FileList from '../file-list/FileList';
 
-import FileList from '../file-list/FileList'
-import {
-  render,
-  fireEvent,
-  cleanup,
-  waitForElement,
-} from '@testing-library/react'
+const match = { params: { name: null } };
+const originalFetch = global.fetch;
 
-var match = {
-  params: {
-    name: null
-}
-}
+beforeEach(() => {
+  // Keep these rendering tests independent of the storage backend.
+  global.fetch = jest.fn(() => new Promise(() => {}));
+});
+
+afterEach(() => {
+  cleanup();
+  global.fetch = originalFetch;
+});
 
 it('renders without crashing', () => {
-
-  configure({ adapter: new Adapter() })   
-  shallow(<FileList match= {match}/>);
+  render(<FileList match={match} />);
+  expect(global.fetch).toHaveBeenCalledTimes(1);
 });
 
 it('renders Lista de archivos title', () => {
-  configure({ adapter: new Adapter() }) 
-
-  var wrapper= shallow(<FileList match= {match}/>);
-  expect(wrapper.contains(<span className="Title">Lista de archivos</span>)).toEqual(true);
+  const { getByText } = render(<FileList match={match} />);
+  expect(getByText('Lista de archivos').className).toBe('Title');
 });
 
 it('renders file table with these columns', () => {
-  configure({ adapter: new Adapter() }) 
-
-  var wrapper= shallow(<FileList match= {match}/>);
-  expect(wrapper.contains(<th>Nombre</th>)).toEqual(true);
-  expect(wrapper.contains(<th>Peso (bytes)</th>)).toEqual(true);
-  expect(wrapper.contains(<th>Accion</th>)).toEqual(true);
+  const { getByText } = render(<FileList match={match} />);
+  for (const label of ['Nombre', 'Peso (bytes)', 'Accion']) {
+    expect(getByText(label).tagName).toBe('TH');
+  }
 });
-
-
-

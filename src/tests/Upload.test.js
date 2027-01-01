@@ -1,19 +1,14 @@
 import React from 'react';
-import Adapter from 'enzyme-adapter-react-16';
-import {shallow, configure } from 'enzyme'
+import { render, cleanup } from '@testing-library/react';
+import Upload from '../upload/Upload';
 
-import Upload from '../upload/Upload'
+afterEach(cleanup);
 
 it('renders without crashing', () => {
-  configure({ adapter: new Adapter() }) 
-  shallow(<Upload/>);
+  render(<Upload />);
 });
 
 it('renders Subir Archivos title', () => {
-    configure({ adapter: new Adapter() }) 
-    var wrapper= shallow(<Upload/>);
-
-    expect(wrapper.contains(<span className="Title">Subir Archivos</span>)).toEqual(true);
+  const { container } = render(<Upload />);
+  expect(container.querySelector('.Title').textContent).toBe('Subir Archivos');
 });
-
-
