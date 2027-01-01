@@ -7,7 +7,7 @@ const originalFetch = global.fetch;
 
 beforeEach(() => {
   // Keep these rendering tests independent of the storage backend.
-  global.fetch = jest.fn(() => new Promise(() => {}));
+  global.fetch = vi.fn(() => new Promise(() => {}));
 });
 
 afterEach(() => {

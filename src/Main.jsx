@@ -1,0 +1,29 @@
+import React, { Component } from 'react';
+import Home from './home/Home';
+import Header from './Header';
+import Upload from './upload/Upload';
+import FileList from './file-list/FileList';
+import { Switch, Route, withRouter } from 'react-router-dom';
+
+class Main extends Component {
+  render() {
+    return (
+      <div>
+        <div>
+          <Header history={this.props.history} />
+        </div>
+        <div className="App">
+          <div className="Card">
+            <Switch>
+              <Route exact path="/main" component={Home} />
+              <Route exact path="/files/:name?" component={FileList} />
+              <Route exact path="/upload-files" component={Upload} />
+            </Switch>
+          </div>
+        </div>
+      </div>
+    );
+  }
+}
+
+export default withRouter(Main);
