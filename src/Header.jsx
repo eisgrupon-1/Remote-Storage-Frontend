@@ -8,7 +8,7 @@ import {
   NavLink
 } from 'react-router-dom';
 import './Header.css';
-import {withRouter} from 'react-router'
+import {withRouter} from 'react-router-dom'
 
 class Header extends Component {
 
