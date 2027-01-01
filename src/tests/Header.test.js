@@ -1,15 +1,11 @@
 import React from 'react';
-import Adapter from 'enzyme-adapter-react-16';
-import {shallow, configure } from 'enzyme'
-import {
-  NavLink
-} from 'react-router-dom';
-import Header from '../Header/'
-import Navbar from 'react-bootstrap/Navbar'
+import { render, cleanup } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import Header from '../Header';
 
-it('renders without crashing', () => {
-  configure({ adapter: new Adapter() }) 
-  shallow(<Header/>);
+afterEach(cleanup);
+
+it('renders the navigation without crashing', () => {
+  const { getByText } = render(<MemoryRouter><Header /></MemoryRouter>);
+  expect(getByText('RemoteStorage')).toBeTruthy();
 });
-
-
